@@ -1,0 +1,6 @@
+{
+  "name": "STUDIA",
+  "description": "An offline-first AI academic operating system for students, featuring smart lecture summaries, quiz generation, and semester planning.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

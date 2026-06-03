@@ -1,0 +1,27 @@
+import { create } from 'zustand';
+import { User, Unit, Lecture } from '../types';
+
+interface AppState {
+  user: User | null;
+  units: Unit[];
+  lectures: Lecture[];
+  setUser: (user: User | null) => void;
+  setUnits: (units: Unit[]) => void;
+  setLectures: (lectures: Lecture[]) => void;
+  addLecture: (lecture: Lecture) => void;
+  updateLecture: (id: string, updates: Partial<Lecture>) => void;
+}
+
+export const useStore = create<AppState>((set) => ({
+  user: null,
+  units: [],
+  lectures: [],
+  setUser: (user) => set({ user }),
+  setUnits: (units) => set({ units }),
+  setLectures: (lectures) => set({ lectures }),
+  addLecture: (lecture) => set((state) => ({ lectures: [lecture, ...state.lectures] })),
+  updateLecture: (id, updates) =>
+    set((state) => ({
+      lectures: state.lectures.map((l) => (l.id === id ? { ...l, ...updates } : l)),
+    })),
+}));
